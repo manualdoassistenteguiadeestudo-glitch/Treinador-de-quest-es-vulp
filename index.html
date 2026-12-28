@@ -1375,6 +1375,247 @@ body.dark{
 }
 .sound-note i{color:var(--accent);margin-top:2px;flex-shrink:0;}
 .modal-body .input{border:1px solid var(--border-light);border-radius:8px;padding:9px 11px;color:var(--text-primary);background:var(--bg-card);font:inherit}.questao-texto-apoio{background:#f7f5fc;border-left:3px solid #6547c8;border-radius:10px;padding:14px 16px;margin:0 0 16px;line-height:1.65;color:#504b61}.questao-texto-apoio strong{display:block;margin-bottom:7px;color:#211d37;font-size:.82rem}
+/* ============================================================
+   VULP+ 2026 — camada visual profissional (mantém os componentes
+   e comportamentos existentes; só refina hierarquia e responsividade)
+   ============================================================ */
+:root{
+    --sidebar-w:272px;
+    --header-h:68px;
+    --radius-sm:10px;
+    --radius-md:14px;
+    --radius-lg:18px;
+    --bg-body:#f6f7fa;
+    --bg-card:#fff;
+    --bg-card-hover:#faf8ff;
+    --bg-sidebar:#f3eff9;
+    --border-light:#e7e8f0;
+    --border-medium:#d8d9e5;
+    --text-primary:#1e1b2a;
+    --text-secondary:#5d5a6b;
+    --text-muted:#888697;
+    --accent:#8c52ff;
+    --accent-hover:#7a3fee;
+    --accent-light:rgba(140,82,255,.09);
+    --accent-lighter:rgba(140,82,255,.045);
+    --shadow-sm:0 1px 2px rgba(31,22,51,.035),0 5px 16px rgba(31,22,51,.045);
+    --shadow-md:0 2px 5px rgba(31,22,51,.035),0 12px 28px rgba(31,22,51,.075);
+    --shadow-focus:0 0 0 3px rgba(140,82,255,.17);
+}
+body{background:var(--bg-body);color:var(--text-primary);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid rgba(140,82,255,.38)!important;outline-offset:2px}
+.sidebar{background:var(--bg-sidebar);color:#3c2c59;padding:18px 13px;box-shadow:1px 0 0 rgba(49,11,125,.06),8px 0 24px rgba(31,22,51,.035)}
+.sidebar-logo{background:transparent;border:0;border-radius:0;padding:6px 4px 17px;margin:2px 3px 13px;min-height:0;box-shadow:none;border-bottom:1px solid rgba(49,11,125,.1)}
+.sidebar-logo-img{max-height:61px;max-width:100%;filter:none}
+.sidebar-logo:hover .sidebar-logo-img{transform:none}
+.login-brand{width:100%;max-width:calc(100% - 24px);padding:0;margin:0 auto 27px;background:transparent;border:0;border-radius:0;box-shadow:none}
+.login-brand img{max-width:188px;max-height:82px;filter:none}
+.splash-logo{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.splash-logo-img{max-width:236px;filter:none}
+.menu-label{font-size:.64rem;letter-spacing:1.05px;color:#9488a8;padding:18px 12px 7px}
+.nav-item{min-height:42px;padding:10px 12px;border-radius:10px;font-size:.84rem;color:#5d526f}
+.nav-item i{color:#8c52ff}
+.nav-item:hover{background:rgba(140,82,255,.07);color:#310b7d;transform:translateX(1px)}
+.nav-item.active{background:#310b7d;color:#fff;box-shadow:0 4px 10px rgba(49,11,125,.14)}
+.nav-item.active i{color:#e6fc62}
+.nav-item.active::before{width:3px;box-shadow:none}
+.nav-badge{box-shadow:none}
+.sidebar-footer{border-top-color:rgba(49,11,125,.1)}
+.status-indicator{color:#746985}
+.status-dot.online{background:#478c5a;box-shadow:0 0 0 3px rgba(71,140,90,.12)}
+.btn-sync{background:#fff;color:#4e3e69;border-color:#e5dfed}
+.btn-sync:hover{background:#f7f3fc;color:#310b7d;border-color:#c9b7ec;box-shadow:0 4px 12px rgba(49,11,125,.08)}
+.btn-logout{color:#756b80;border-color:#e0dce7}
+.btn-logout:hover{background:#fff1f0;color:#b42318;border-color:#f2c6c1}
+.version-info{color:#988fa4}
+.main-wrapper{background:var(--bg-body)}
+.header{height:var(--header-h);padding:0 clamp(16px,2.2vw,34px);border-bottom:1px solid var(--border-light);box-shadow:0 2px 10px rgba(31,22,51,.025)}
+.header-title{font-size:1rem;font-weight:700;letter-spacing:-.035em}
+.content{max-width:1600px;padding:30px clamp(18px,2.5vw,40px) 80px}
+.page-header{align-items:flex-end;margin-bottom:25px;padding-bottom:17px;border-bottom:1px solid var(--border-light)}
+.page-header h1{font-size:clamp(1.35rem,2vw,1.75rem);letter-spacing:-.045em}
+.page-header h1 i{color:var(--accent)}
+.page-hero{background:var(--bg-card);border:1px solid var(--border-light);box-shadow:var(--shadow-md);border-radius:18px}
+.metrics-grid{gap:16px}
+.metric-card,.chart-card,.insight-card,.section-block,.filtros-panel,.filter-sidebar,.resultados-header,.questao-card,.simulado-config,.resultado-box,.admin-card,.data-card{border-color:var(--border-light)}
+.metric-card{border-radius:16px;padding:19px;box-shadow:var(--shadow-sm)}
+.metric-card::before{display:none}
+.metric-card::after{height:2px;background:var(--accent);opacity:.6}
+.metric-card:hover,.chart-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.chart-card{border-radius:16px;padding:22px;box-shadow:var(--shadow-sm)}
+.banco-layout{grid-template-columns:minmax(270px,310px) minmax(0,1fr);gap:20px}
+.filter-sidebar{border-radius:16px;padding:16px;top:calc(var(--header-h) + 14px);max-height:calc(100vh - var(--header-h) - 28px);box-shadow:var(--shadow-sm)}
+.filter-sidebar-header{position:sticky;top:-16px;z-index:3;background:var(--bg-card);padding:6px 0 12px}
+.status-chips{gap:7px}
+.status-chip{padding:7px 10px;font-size:.72rem}
+.filter-group-title{padding:12px 3px;font-size:.82rem}
+.filter-options{max-height:205px}
+.filter-option{padding:7px 6px;min-height:34px}
+.filter-option input[type=checkbox],.filter-checkline input{width:17px;height:17px}
+.applied-panel{background:#f8f6fb}
+.btn-buscar-wrap{z-index:2;padding:12px 0 2px}
+.btn-buscar-wrap .btn{min-height:46px;border-radius:12px}
+.busca-wrapper{margin-bottom:18px}
+.busca-wrapper input{min-height:50px;border-radius:13px;box-shadow:0 1px 3px rgba(31,22,51,.025)}
+.resultados-header{border-radius:14px;padding:15px 18px}
+.questoes-lista{gap:18px}
+.questao-card{border-radius:16px;padding:24px;box-shadow:var(--shadow-sm)}
+.questao-card::before{height:2px;opacity:.48;background:var(--accent)}
+.questao-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);border-color:rgba(140,82,255,.22)}
+.questao-meta{gap:8px 14px;font-size:.76rem}
+.questao-enunciado{font-size:1rem;line-height:1.8;max-width:88ch}
+.alternativas{gap:9px}
+.alternativa{padding:13px 54px 13px 14px;border-radius:12px;min-height:54px;align-items:center}
+.alternativa-letra{width:30px;height:30px;background:#f1ecfa;color:#4f2992}
+.alternativa-texto{padding-top:0}
+.btn-responder{min-height:48px;border-radius:12px}
+.feedback{border-radius:12px}
+.empty-state{border:1px dashed var(--border-medium);border-radius:16px;background:var(--bg-card);padding:40px 22px}
+.mobile-filter-toggle{display:none}
+body.dark{
+    --bg-body:#11111a;--bg-card:#191923;--bg-card-hover:#211f2d;--bg-sidebar:#f3eff9;
+    --border-light:#302d3a;--border-medium:#413c4d;
+    --text-primary:#f2effb;--text-secondary:#c2bdd0;--text-muted:#938da1;
+    --accent:#a77af5;--accent-hover:#bd9aff;--accent-light:rgba(167,122,245,.16);
+    --accent-lighter:rgba(167,122,245,.09);--bg-header:rgba(25,25,35,.94);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.2),0 5px 18px rgba(0,0,0,.16);
+    --shadow-md:0 2px 5px rgba(0,0,0,.18),0 12px 30px rgba(0,0,0,.25);
+    --shadow-focus:0 0 0 3px rgba(167,122,245,.22);
+}
+body.dark .sidebar{background:linear-gradient(180deg,#f7f4fb 0%,#eee9f6 100%);color:#3c2c59;box-shadow:1px 0 0 rgba(0,0,0,.12),8px 0 24px rgba(0,0,0,.12)}
+body.dark .sidebar-logo{background:transparent;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid rgba(49,11,125,.1)}
+body.dark .nav-item{color:#5d526f}
+body.dark .nav-item:hover{background:rgba(49,11,125,.06);color:#310b7d}
+body.dark .nav-item.active{background:#310b7d;color:#fff}
+body.dark .nav-item.active i{color:#e6fc62}
+body.dark .menu-label,body.dark .status-indicator,body.dark .version-info{color:#766a86}
+body.dark .sidebar-footer{border-color:rgba(49,11,125,.12)}
+body.dark .btn-sync{background:#fff;color:#4e3e69;border-color:#e5dfed}
+body.dark .btn-logout{color:#756b80;border-color:#e0dce7}
+body.dark .applied-panel{background:#15151e}
+body.dark .page-hero{background:var(--bg-card);border-color:var(--border-light)}
+body.dark .metric-card,body.dark .questao-card,body.dark .chart-card,body.dark .section-block,body.dark .filter-sidebar,body.dark .simulado-config,body.dark .resultado-box{background:var(--bg-card);box-shadow:var(--shadow-sm)}
+body.dark .metric-card:hover,body.dark .questao-card:hover,body.dark .chart-card:hover{box-shadow:var(--shadow-md)}
+body.dark .alternativa-letra{background:rgba(167,122,245,.14);color:#d2baff}
+body.dark .login-left{background:#f6f3fa;color:#241c32}
+body.dark .login-title{color:#310b7d}
+body.dark .login-subtitle,body.dark .login-field label,body.dark .login-input-icon,body.dark .toggle-pass,body.dark .login-secondary-actions button,body.dark .login-back button,body.dark .login-left-footer{color:#655a73}
+body.dark .login-input-wrap input{background:#fff;color:#241c32;border-color:#ded8e7}
+body.dark .login-input-wrap input::placeholder{color:#9b93a6}
+body.dark .login-input-wrap input:hover{background:#fff;border-color:#b8a5d7}
+body.dark .login-input-wrap input:focus{background:#fff}
+body.dark .splash-overlay{background:#f6f7fa}
+@media(max-width:1100px){
+    .banco-layout{display:flex;flex-direction:column;gap:14px}
+    .filter-results{order:1;width:100%;min-width:0}
+    .filter-sidebar{order:2;width:100%;position:static!important;max-height:none;display:none}
+    .filter-sidebar.open{display:block}
+    .mobile-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin:0 0 14px;padding:11px 14px;background:var(--bg-card);border:1px solid var(--border-light);border-radius:13px;color:var(--text-primary);font-weight:700;box-shadow:var(--shadow-sm);cursor:pointer}
+    .mobile-filter-toggle .mobile-filter-count{margin-left:auto;background:var(--accent-light);color:var(--accent);border-radius:999px;padding:3px 9px;font-size:.72rem}
+    .mobile-filter-toggle[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+}
+@media(max-width:640px){
+    .content{padding:17px 14px 90px}
+    .header{height:60px;padding:0 13px}
+    .header-right{gap:5px}
+    .header-right .icon-btn{width:36px;height:36px}
+    .page-header{gap:6px;margin-bottom:18px;padding-bottom:13px}
+    .page-header h1{font-size:1.28rem}
+    .page-hero{padding:21px 18px;border-radius:16px}
+    .metrics-grid{gap:10px}
+    .metric-card{padding:14px;border-radius:14px}
+    .metric-value{font-size:1.45rem}
+    .questao-card{padding:17px 15px;border-radius:15px}
+    .questao-enunciado{font-size:.94rem;line-height:1.72}
+    .questao-meta{gap:6px 10px}
+    .alternativa{padding:11px 43px 11px 10px;gap:9px;font-size:.86rem;min-height:50px}
+    .alternativa-letra{width:28px;height:28px}
+    .filter-sidebar{padding:13px;border-radius:15px}
+    .status-chips{gap:6px}
+    .status-chip{padding:6px 9px}
+    .resultados-header{align-items:flex-start}
+    .resultados-acoes{width:100%}
+    .resultados-acoes .btn{width:100%;justify-content:center}
+    .charts-grid{gap:13px}
+    .chart-card{padding:16px;border-radius:15px}
+    .sidebar-logo{padding-bottom:13px}
+    .sidebar-logo-img{max-height:52px}
+    .login-brand{margin-bottom:21px}
+    .login-brand img{max-width:164px;max-height:72px}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.login-left{background:#f7f5fa;color:#211a2c;padding:40px clamp(26px,4vw,54px) 28px}
+.login-left::before,.login-left::after{display:none}
+.login-title{background:none;color:#310b7d;-webkit-text-fill-color:initial;letter-spacing:-.045em}
+.login-subtitle{color:#6b6575}
+.login-field label{color:#5d5668}
+.login-input-icon{color:#8b8296}
+.login-input-wrap input{background:#fff;border:1px solid #dedbe4;color:#211a2c;border-radius:11px;box-shadow:0 1px 2px rgba(31,22,51,.025)}
+.login-input-wrap input::placeholder{color:#a19aa9}
+.login-input-wrap input:hover{background:#fff;border-color:#c4b4dd}
+.login-input-wrap input:focus{background:#fff;border-color:#8c52ff;box-shadow:var(--shadow-focus)}
+.login-input-wrap:focus-within .login-input-icon{color:#8c52ff}
+.toggle-pass{color:#857b90}
+.toggle-pass:hover{color:#310b7d;background:rgba(140,82,255,.07)}
+.btn-login{background:#310b7d;border-radius:11px;box-shadow:0 5px 14px rgba(49,11,125,.18)}
+.btn-login::before{display:none}
+.btn-login:hover:not(:disabled){background:#421392;box-shadow:0 8px 18px rgba(49,11,125,.2)}
+.login-secondary-actions button,.login-back button{color:#6c6477}
+.login-secondary-actions button:hover,.login-back button:hover{color:#310b7d}
+.login-left-footer{color:#928a9c}
+.login-right-overlay{background:linear-gradient(135deg,rgba(49,11,125,.48),rgba(49,11,125,.28) 52%,rgba(140,82,255,.26))}
+.splash-overlay{background:#f7f7fa}
+.splash-logo{margin-bottom:24px}
+.splash-logo-img{max-width:236px;filter:none}
+.header-user{box-shadow:0 1px 2px rgba(31,22,51,.025)}
+.header-user:hover{box-shadow:0 4px 12px rgba(49,11,125,.08);transform:translateY(-1px)}
+.icon-btn:hover,.btn:hover,.status-chip:hover{transform:translateY(-1px)}
+.btn:active,.icon-btn:active,.status-chip:active{transform:translateY(0)}
+.metric-card,.chart-card,.section-block,.filter-sidebar,.questao-card,.simulado-config,.resultado-box,.admin-card,.data-card,.modal,.welcome-card,.table-responsive{border:1px solid var(--border-light)}
+.metric-card,.chart-card,.section-block,.filter-sidebar,.questao-card,.simulado-config,.resultado-box,.admin-card,.data-card,.table-responsive{box-shadow:var(--shadow-sm)}
+.metric-card:hover,.chart-card:hover,.questao-card:hover{box-shadow:var(--shadow-md)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus,.admin-filtros input:focus,.admin-filtros select:focus,.busca-wrapper input:focus{border-color:var(--accent);box-shadow:var(--shadow-focus)}
+body.dark .login-left{background:#f7f5fa;color:#211a2c}
+body.dark .login-title{-webkit-text-fill-color:initial;color:#310b7d}
+body.dark .login-subtitle,body.dark .login-field label,body.dark .login-input-icon,body.dark .toggle-pass,body.dark .login-secondary-actions button,body.dark .login-back button,body.dark .login-left-footer{color:#6b6575}
+body.dark .login-input-wrap input{background:#fff;color:#211a2c;border-color:#dedbe4}
+body.dark .login-input-wrap input::placeholder{color:#a19aa9}
+body.dark .login-input-wrap input:focus{background:#fff;border-color:#8c52ff}
+@media(max-width:640px){
+    .login-left{padding:28px 20px 22px}
+    .splash-logo-img{max-width:210px}
+    .content{padding-bottom:88px}
+}
+:root{--success:#176b3a;--success-light:rgba(23,107,58,.09)}
+body.dark{--success:#5bc783;--success-light:rgba(91,199,131,.14)}
+.login-error{background:#fff1ef;color:#912b22;border:1px solid #f0c8c2;border-left:3px solid #c93428}
+.login-error.success{background:#eaf6ed;color:#205f38;border-color:#b9ddc3;border-left-color:#27814b}
+.login-resend{background:#f1f7d9;color:#3e4c13;border-color:#d6e5a3}
+.login-resend:hover{background:#eaf2c8;color:#2f3b0c;border-color:#bed576}
+.nav-item{border:1px solid transparent;transform:none}
+.nav-item i{width:29px;height:29px;flex:0 0 29px;display:inline-grid;place-items:center;border-radius:9px;background:rgba(140,82,255,.075);color:#7540cf;font-size:.84rem}
+.nav-item:hover{transform:none;background:rgba(140,82,255,.065)}
+.nav-item.active{background:#fff;border-color:rgba(140,82,255,.14);color:#310b7d;box-shadow:0 2px 8px rgba(49,11,125,.075);font-weight:650}
+.nav-item.active::before{left:0;top:22%;bottom:22%;width:3px;background:#8c52ff;border-radius:0 4px 4px 0;box-shadow:none}
+.nav-item.active i{background:#f0eafb;color:#7540cf}
+body.dark .nav-item{border-color:transparent}
+body.dark .nav-item.active{background:#fff;border-color:rgba(140,82,255,.14);color:#310b7d;box-shadow:0 2px 8px rgba(49,11,125,.075)}
+body.dark .nav-item.active i{background:#f0eafb;color:#7540cf}
+.page-header h1 i,.section-header h2 i,.chart-header h3 i{width:31px;height:31px;flex:0 0 31px;display:inline-grid;place-items:center;border-radius:9px;background:var(--accent-light);font-size:.82rem}
+.metric-label i{width:30px;height:30px;border-radius:9px;font-size:.76rem;box-shadow:none!important}
+.metric-card .metric-value{background:none!important;color:var(--text-primary);-webkit-text-fill-color:currentColor}
+.metric-card.success .metric-value{color:var(--success)}
+.icon-btn{background:var(--bg-card);border:1px solid var(--border-light);box-shadow:var(--shadow-xs)}
+.icon-btn:hover{background:var(--accent-lighter);border-color:rgba(140,82,255,.18);box-shadow:var(--shadow-sm)}
+.btn i,.icon-btn i{width:1.1em;text-align:center;flex:0 0 auto}
+.feedback.success{background:var(--success-light);color:var(--success);border-left-color:var(--success)}
+.status-chip.active[data-status="acertei"]{background:var(--success);color:#fff}
+body.dark .login-error.success{background:#eaf6ed;color:#205f38;border-color:#b9ddc3;border-left-color:#27814b}
+body.dark .login-resend{background:#f1f7d9;color:#3e4c13;border-color:#d6e5a3}
 </style>
 </head>
 <body>
@@ -1858,8 +2099,8 @@ body.dark{
 <div class="welcome-overlay hidden" id="welcomeOverlay">
     <div class="welcome-card">
         <img class="welcome-char" id="welcomeChar" src="" alt="Personagem VULP+ dando boas-vindas" />
-        <p class="welcome-message" id="welcomeMessage">Olá! Que bom ter você por aqui! 😊</p>
-        <p class="welcome-sub" id="welcomeSub">Bora estudar? Bons estudos! 🚀</p>
+        <p class="welcome-message" id="welcomeMessage">Olá! Que bom ter você por aqui! &#128522;</p>
+        <p class="welcome-sub" id="welcomeSub">Bora estudar? Bons estudos! &#128640;</p>
         <button class="welcome-btn" id="welcomeBtn"><i class="fas fa-rocket"></i> Vamos estudar!</button>
     </div>
 </div>
@@ -1938,7 +2179,7 @@ body.dark{
 
             <section class="page active" id="page-dashboard">
                 <div class="page-hero">
-                    <h1>Olá, concurseiro 👋</h1>
+                    <h1>Olá, concurseiro &#128075;</h1>
                     <p>Seu treino inteligente para concursos públicos.</p>
                 </div>
                 <div class="metrics-grid" id="metricsGrid"></div>
@@ -2028,6 +2269,9 @@ body.dark{
                     <button class="busca-clear" id="buscaClear" style="display:none;"><i class="fas fa-times"></i></button>
                 </div>
 
+                <button class="mobile-filter-toggle" id="btnToggleFiltros" type="button" aria-expanded="false" aria-controls="filterSidebar">
+                    <i class="fas fa-sliders"></i><span>Filtros</span><span class="mobile-filter-count" id="mobileFilterCount">0 ativos</span>
+                </button>
                 <div class="banco-layout">
                     <aside class="filter-sidebar" id="filterSidebar">
                         <div class="filter-sidebar-header">
@@ -2808,8 +3052,19 @@ const api = {
         if (!forceReload) { const cached = CacheManager.get('questoes'); if (cached) return cached; }
         const { data, error } = await supabase.from('questions').select('id,prompt,support_text,discipline,subject,subsubject,board,agency,exam_year,exam_label,position,education_level,difficulty,question_type,options,answer,explanation,is_active,status,tags,observations,image_url,source_url,created_at').eq('is_active', true).order('created_at', { ascending: false }).limit(5000);
         if (error) throw error;
+        const questionIds = (data || []).map(r => r.id);
+        let commentsByQuestion = new Map();
+        if (questionIds.length) {
+            const { data: comments, error: commentsError } = await supabase.from('question_comments')
+                .select('id,question_id,comment_text,created_at').in('question_id', questionIds).order('created_at', { ascending: true });
+            if (commentsError) throw commentsError;
+            (comments || []).forEach(c => {
+                if (!commentsByQuestion.has(c.question_id)) commentsByQuestion.set(c.question_id, []);
+                commentsByQuestion.get(c.question_id).push(c);
+            });
+        }
         const normalized = (data || []).map(r => { const opts=r.options||{}; const difficulty=({1:'Fácil',2:'Média',3:'Difícil',4:'Muito difícil'})[r.difficulty]||''; return {
-            id:r.id,_uid:r.id,disciplina:r.discipline||'',assunto:r.subject||'',subassunto:r.subsubject||'',banca:r.board||'',orgao:r.agency||'',concurso:r.exam_label||'',cargo:r.position||'',ano:r.exam_year==null?'':String(r.exam_year),nivel:r.education_level||'',tipo:r.question_type==='certo_errado'?'Certo/Errado':'Múltipla escolha',enunciado:r.prompt||'',textoApoio:r.support_text||'',alternativaA:opts.A||'',alternativaB:opts.B||'',alternativaC:opts.C||'',alternativaD:opts.D||'',alternativaE:opts.E||'',gabarito:r.question_type==='certo_errado'?(r.answer==='C'?'Certo':'Errado'):r.answer,comentario:r.explanation||'',fundamentacao:r.source_url||'',fonte:r.source_url||'',dificuldade,tags:(r.tags||[]).join(', '),imagemUrl:r.image_url||'',observacoes:r.observations||'',status:r.status||'Ativa',dataInclusao:r.created_at||''
+            id:r.id,_uid:r.id,isActive:r.is_active!==false,disciplina:r.discipline||'',assunto:r.subject||'',subassunto:r.subsubject||'',banca:r.board||'',orgao:r.agency||'',concurso:r.exam_label||'',cargo:r.position||'',ano:r.exam_year==null?'':String(r.exam_year),nivel:r.education_level||'',tipo:r.question_type==='certo_errado'?'Certo/Errado':'Múltipla escolha',enunciado:r.prompt||'',textoApoio:r.support_text||'',alternativaA:opts.A||'',alternativaB:opts.B||'',alternativaC:opts.C||'',alternativaD:opts.D||'',alternativaE:opts.E||'',gabarito:r.question_type==='certo_errado'?(r.answer==='C'?'Certo':'Errado'):r.answer,comentario:r.explanation||'',comentariosUsuarios:commentsByQuestion.get(r.id)||[],fundamentacao:r.source_url||'',fonte:r.source_url||'',dificuldade:difficulty,tags:(r.tags||[]).join(', '),imagemUrl:r.image_url||'',observacoes:r.observations||'',status:r.status||'Ativa',dataInclusao:r.created_at||''
         }; }); CacheManager.set('questoes',normalized); return normalized;
     },
     async getQuestao(id) { return (await this.getQuestoes()).find(q => String(q.id)===String(id))||null; },
@@ -3149,7 +3404,7 @@ const App = {
         paginaAtual: 'dashboard',
         erroApi: null,
         filtros: {
-            disciplina: [], assunto: [], subassunto: [], banca: [], orgao: [],
+            disciplina: [], assunto: [], subassunto: [], banca: [], orgao: [], status: [],
             concurso: [], cargo: [], ano: [], nivel: [], tipo: [], dificuldade: []
         },
         statusRapido: 'todas',
@@ -4404,7 +4659,10 @@ const Questoes = {
         const grupos = [
             { key:'disciplina', label:'Disciplina', icon:'fa-book', opts: uniq('disciplina') },
             { key:'assunto', label:'Assunto', icon:'fa-tags', opts: assuntos.map(a => [a, contagemPorAssunto[a] || 0]).filter(([_, n]) => n > 0) },
+            { key:'subassunto', label:'Subassunto', icon:'fa-list-ul', opts: uniq('subassunto', passaDisciplina) },
             { key:'banca', label:'Banca', icon:'fa-building-columns', opts: uniq('banca', passaDisciplina) },
+            { key:'concurso', label:'Concurso', icon:'fa-file-signature', opts: uniq('concurso', passaDisciplina) },
+            { key:'status', label:'Status da questão', icon:'fa-circle-check', opts: uniq('status', passaDisciplina) },
             { key:'ano', label:'Ano', icon:'fa-calendar', opts: uniq('ano', passaDisciplina) },
             { key:'orgao', label:'Instituição', icon:'fa-landmark', opts: uniq('orgao', passaDisciplina) },
             { key:'cargo', label:'Cargo', icon:'fa-user-tie', opts: uniq('cargo', passaDisciplina) },
@@ -4485,7 +4743,8 @@ const Questoes = {
                         disciplinasAtivas.forEach(d => { App.getAssuntosDaDisciplina(d).forEach(a => assuntosValidos.add(a)); });
                         App.state.filtros.assunto = (App.state.filtros.assunto || []).filter(a => assuntosValidos.has(a));
                     }
-                    this.renderFiltros(); this.renderAppliedPanel(); this.atualizarChipsAtivos(); return;
+                    this.renderFiltros(); this.renderAppliedPanel(); this.atualizarChipsAtivos();
+                    App.state.pagina = 1; this.renderLista(); return;
                 }
                 if (key === 'assunto') {
                     const assuntosAtivos = App.state.filtros.assunto || [];
@@ -4511,6 +4770,7 @@ const Questoes = {
                     } else if (badge) badge.remove();
                 }
                 this.renderAppliedPanel(); this.atualizarChipsAtivos();
+                App.state.pagina = 1; this.renderLista();
             };
         });
         blocks.querySelectorAll('[data-fsearch]').forEach(inp => {
@@ -4527,12 +4787,14 @@ const Questoes = {
             chk.onchange = () => {
                 App.state.excluir[chk.dataset.excl] = chk.checked;
                 this.renderAppliedPanel(); this.atualizarChipsAtivos();
+                App.state.pagina = 1; this.renderLista();
             };
         });
         blocks.querySelectorAll('input[data-cont]').forEach(chk => {
             chk.onchange = () => {
                 App.state.conteudo[chk.dataset.cont] = chk.checked;
                 this.renderAppliedPanel(); this.atualizarChipsAtivos();
+                App.state.pagina = 1; this.renderLista();
             };
         });
         document.querySelectorAll('#statusChips .status-chip').forEach(chip => {
@@ -4560,9 +4822,25 @@ const Questoes = {
             bc.style.display = 'none';
             this.atualizarChipsAtivos(); this.renderLista();
         };
-        document.getElementById('btnBuscarQuestoes').onclick = () => this.executarBusca();
+        const mobileFilterButton = document.getElementById('btnToggleFiltros');
+        if (mobileFilterButton) mobileFilterButton.onclick = () => {
+            const sidebar = document.getElementById('filterSidebar');
+            const expanded = !sidebar?.classList.contains('open');
+            sidebar?.classList.toggle('open', expanded);
+            mobileFilterButton.setAttribute('aria-expanded', String(expanded));
+            mobileFilterButton.querySelector('span').textContent = expanded ? 'Fechar filtros' : 'Filtros';
+        };
+        document.getElementById('btnBuscarQuestoes').onclick = () => {
+            this.executarBusca();
+            if (window.matchMedia('(max-width: 1100px)').matches) {
+                document.getElementById('filterSidebar')?.classList.remove('open');
+                mobileFilterButton?.setAttribute('aria-expanded', 'false');
+                if (mobileFilterButton) mobileFilterButton.querySelector('span').textContent = 'Filtros';
+                document.getElementById('resultadosCount')?.scrollIntoView({ behavior:'smooth', block:'start' });
+            }
+        };
         document.getElementById('btnLimparFiltros').onclick = () => {
-            App.state.filtros = { disciplina:[], assunto:[], subassunto:[], banca:[], orgao:[], concurso:[], cargo:[], ano:[], nivel:[], tipo:[], dificuldade:[] };
+            App.state.filtros = { disciplina:[], assunto:[], subassunto:[], banca:[], orgao:[], status:[], concurso:[], cargo:[], ano:[], nivel:[], tipo:[], dificuldade:[] };
             App.state.statusRapido = 'todas';
             App.state.excluir = { desatualizadas:false, anuladas:false, ineditas:false, meusSimulados:false, meusCadernos:false };
             App.state.conteudo = { gabaritoComentado:false, comentarios:false, meusComentarios:false };
@@ -4584,17 +4862,18 @@ const Questoes = {
     aplicarFiltros() {
         let lista = [...App.state.questoes];
         const f = App.state.filtros;
+        if (!f.status || f.status.length === 0) lista = lista.filter(q => q.isActive !== false);
         const passaCategoria = (q, key) => {
             const sel = f[key];
             if (!sel || sel.length === 0) return true;
             return sel.some(v => String(q[key] || '').toLowerCase() === String(v).toLowerCase());
         };
-        ['disciplina','assunto','subassunto','banca','orgao','concurso','cargo','ano','nivel','tipo','dificuldade']
+        ['disciplina','assunto','subassunto','banca','orgao','status','concurso','cargo','ano','nivel','tipo','dificuldade']
             .forEach(key => { lista = lista.filter(q => passaCategoria(q, key)); });
         if (App.state.busca && App.state.busca.trim()) {
             const t = App.state.busca.trim().toLowerCase();
             lista = lista.filter(q => {
-                const campos = [q.enunciado, q.assunto, q.subassunto, q.banca, q.concurso, q.cargo, q.tags, q.disciplina, q.orgao, q.comentario, q.fundamentacao, q.alternativaA, q.alternativaB, q.alternativaC, q.alternativaD, q.alternativaE];
+                const campos = [q.enunciado, q.assunto, q.subassunto, q.banca, q.concurso, q.cargo, q.tags, q.disciplina, q.orgao, q.comentario, (q.comentariosUsuarios || []).map(c => c.comment_text).join(' '), q.fundamentacao, q.alternativaA, q.alternativaB, q.alternativaC, q.alternativaD, q.alternativaE];
                 return campos.some(c => String(c || '').toLowerCase().includes(t));
             });
         }
@@ -4619,7 +4898,7 @@ const Questoes = {
         if (App.state.excluir.desatualizadas) lista = lista.filter(q => !/desatualiz/i.test(q.observacoes || '') && (q.status || '').toLowerCase() !== 'arquivada');
         if (App.state.excluir.ineditas) {
             const respondidas = new Set(storage.getHistorico().map(h => String(h.questaoId)));
-            lista = lista.filter(q => respondidas.has(String(q._uid)));
+            lista = lista.filter(q => !respondidas.has(String(q._uid)));
         }
         if (App.state.excluir.meusSimulados) {
             const emSim = storage._get('vulp_simulados_set', []);
@@ -4631,8 +4910,8 @@ const Questoes = {
             const set = new Set(emCad);
             lista = lista.filter(q => !set.has(String(q._uid)));
         }
-        if (App.state.conteudo.gabaritoComentado) lista = lista.filter(q => (q.comentario || '').trim() || (q.fundamentacao || '').trim());
-        if (App.state.conteudo.comentarios) lista = lista.filter(q => (q.comentario || '').trim().length > 0);
+        if (App.state.conteudo.gabaritoComentado) lista = lista.filter(q => (q.comentario || '').trim() || (q.fundamentacao || '').trim() || (q.comentariosUsuarios || []).length);
+        if (App.state.conteudo.comentarios) lista = lista.filter(q => (q.comentario || '').trim().length > 0 || (q.comentariosUsuarios || []).length > 0);
         if (App.state.conteudo.meusComentarios) {
             const meus = storage.getMeusComentarios();
             lista = lista.filter(q => meus[String(q._uid)]);
@@ -4644,7 +4923,7 @@ const Questoes = {
         App.state.pagina = 1;
         this.renderLista();
         const total = App.state.questoesFiltradas.length;
-        App.toast(`${total} questão${total !== 1 ? 's' : ''} encontrada${total !== 1 ? 's' : ''}.`, 'info');
+        App.toast(`${total} quest${total !== 1 ? 'ões' : 'ão'} encontrada${total !== 1 ? 's' : ''}.`, 'info');
     },
 
     renderAppliedPanel() {
@@ -4652,6 +4931,7 @@ const Questoes = {
         if (!c) return;
         const grupos = [];
         const labelsKey = {
+            status:'Status da questão',
             disciplina:'Disciplina', assunto:'Assunto', subassunto:'Subassunto',
             banca:'Banca', orgao:'Instituição', concurso:'Concurso', cargo:'Cargo',
             ano:'Ano', nivel:'Nível', tipo:'Modalidade', dificuldade:'Dificuldade'
@@ -4720,6 +5000,15 @@ const Questoes = {
                 ${App.escapeHtml(ch.label)}
                 <button data-chip-key="${ch.key}" data-chip-val="${App.escapeHtml(ch.value)}" title="Remover">×</button>
             </span>`).join('');
+        const mobileCount = document.getElementById('mobileFilterCount');
+        if (mobileCount) {
+            const selectedCount = Object.values(App.state.filtros).reduce((n, values) => n + (values || []).length, 0)
+                + (App.state.busca ? 1 : 0)
+                + (App.state.statusRapido !== 'todas' ? 1 : 0)
+                + Object.values(App.state.excluir).filter(Boolean).length
+                + Object.values(App.state.conteudo).filter(Boolean).length;
+            mobileCount.textContent = `${selectedCount} ativo${selectedCount === 1 ? '' : 's'}`;
+        }
         c.querySelectorAll('button[data-chip-key]').forEach(b => {
             b.onclick = () => {
                 const key = b.dataset.chipKey, val = b.dataset.chipVal;
@@ -4751,8 +5040,8 @@ const Questoes = {
         const f = this.aplicarFiltros();
         App.state.questoesFiltradas = f;
         const subtitle = document.getElementById('bancoSubtitulo');
-        if (subtitle) subtitle.textContent = `${f.length} questão${f.length !== 1 ? 's' : ''}`;
-        if (info) info.innerHTML = `<strong>${f.length.toLocaleString('pt-BR')}</strong> questão${f.length !== 1 ? 'ões' : ''} encontrada${f.length !== 1 ? 's' : ''}`;
+        if (subtitle) subtitle.textContent = `${f.length} quest${f.length !== 1 ? 'ões' : 'ão'}`;
+        if (info) info.innerHTML = `<strong>${f.length.toLocaleString('pt-BR')}</strong> quest${f.length !== 1 ? 'ões' : 'ão'} encontrada${f.length !== 1 ? 's' : ''}`;
         if (f.length === 0) {
             c.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><h3>Nenhuma questão encontrada</h3><p>Tente ajustar os filtros ou limpar a busca.</p><button class="btn btn-outline" onclick="document.getElementById('btnLimparFiltros').click()"><i class="fas fa-eraser"></i> Limpar filtros</button></div>`;
             if (pag) pag.innerHTML = '';
@@ -4817,19 +5106,153 @@ const Questoes = {
                 ${alternativasHtml}
                 <button class="btn btn-primary btn-responder" data-responder style="display:none;">Responder</button>
                 <div class="feedback feedback-oculto" data-feedback></div>
-                <button class="btn btn-outline comentario-toggle" data-toggle-comentario style="display:none;">Mostrar comentário</button>
+                <button class="btn btn-outline comentario-toggle" data-toggle-comentario style="display:${(q.comentariosUsuarios || []).length ? 'inline-flex' : 'none'};">Mostrar comentário</button>
                 <div class="comentario-box" style="display:none;" data-comentario>
-                    ${q.comentario ? `<strong>💬 Comentário</strong><p>${App.escapeHtml(q.comentario).replace(/\n/g,'<br>')}</p>` : ''}
-                    ${q.fundamentacao ? `<div class="fundamentacao"><strong>📖 Fundamentação</strong><p>${App.escapeHtml(q.fundamentacao).replace(/\n/g,'<br>')}</p></div>` : ''}
-                    ${q.fonte ? `<div class="fundamentacao"><strong>🔗 Fonte</strong><p>${App.escapeHtml(q.fonte)}</p></div>` : ''}
+                    ${this.renderComentariosUsuarios(q)}
+                    ${q.comentario ? `<strong>&#128172; Comentário</strong><p>${App.escapeHtml(q.comentario).replace(/\n/g,'<br>')}</p>` : ''}
+                    ${q.fundamentacao ? `<div class="fundamentacao"><strong>&#128214; Fundamentação</strong><p>${App.escapeHtml(q.fundamentacao).replace(/\n/g,'<br>')}</p></div>` : ''}
+                    ${q.fonte ? `<div class="fundamentacao"><strong>&#128279; Fonte</strong><p>${App.escapeHtml(q.fonte)}</p></div>` : ''}
                 </div>
                 <div class="mt-16 flex-between">
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button class="btn btn-sm btn-outline" data-revisar="${App.escapeHtml(q._uid)}"><i class="fas fa-clock-rotate-left"></i> ${rev ? (rev.status === 'pendente' ? 'Revisada' : 'Revisar') : 'Revisar depois'}</button>
                         <button class="btn btn-sm btn-outline" data-expandir="${App.escapeHtml(q._uid)}"><i class="fas fa-expand-alt"></i> Expandir</button>
+                        <button class="btn btn-sm btn-outline" data-cadastrar-comentario="${App.escapeHtml(q._uid)}"><i class="fas fa-pen"></i> Cadastrar comentário</button>
                     </div>
                 </div>
             </div>`;
+    },
+
+    renderComentariosUsuarios(q) {
+        const comentarios = q.comentariosUsuarios || [];
+        if (!comentarios.length) return '';
+        return `<strong><i class="fas fa-comments"></i> Comentários cadastrados</strong>${comentarios.map(c => `
+            <p><span style="font-weight:700;color:var(--text-primary)">Comentário da equipe</span><br>${App.escapeHtml(c.comment_text || '').replace(/\n/g,'<br>')}</p>
+            <button type="button" class="btn btn-sm btn-outline" data-editar-comentario="${App.escapeHtml(c.id)}" style="margin:-5px 0 12px"><i class="fas fa-pen"></i> Editar comentário</button>
+        `).join('')}`;
+    },
+
+    bindCommentEditButtons(container, q) {
+        container?.querySelectorAll('[data-editar-comentario]').forEach(button => {
+            button.addEventListener('click', () => {
+                const comentario = (q.comentariosUsuarios || []).find(c => String(c.id) === String(button.dataset.editarComentario));
+                if (comentario) this.abrirEdicaoComentario(q, comentario);
+            });
+        });
+    },
+
+    abrirEdicaoComentario(q, comentario) {
+        App.abrirModal('Editar comentário da equipe', `
+            <p style="margin-bottom:14px;color:var(--text-secondary)">A alteração será salva para todos os usuários que consultarem esta questão.</p>
+            <label class="form-label" for="editarComentarioQuestao">Comentário</label>
+            <textarea id="editarComentarioQuestao" class="form-control" rows="5" maxlength="5000" required>${App.escapeHtml(comentario.comment_text || '')}</textarea>
+            <label class="form-label" for="senhaEdicaoComentario" style="margin-top:14px">Senha de autorização</label>
+            <input id="senhaEdicaoComentario" class="form-control" type="password" autocomplete="current-password" placeholder="Digite a senha autorizada" required>
+            <div id="edicaoComentarioErro" role="alert" style="display:none;color:var(--danger);margin-top:10px"></div>
+        `, () => this.salvarEdicaoComentario(q, comentario));
+    },
+
+    async salvarEdicaoComentario(q, comentario) {
+        const textarea = document.getElementById('editarComentarioQuestao');
+        const passwordInput = document.getElementById('senhaEdicaoComentario');
+        const errorBox = document.getElementById('edicaoComentarioErro');
+        const comment = textarea?.value.trim() || '';
+        const password = passwordInput?.value || '';
+        if (comment.length < 10 || comment.length > 5000) {
+            errorBox.textContent = 'Escreva um comentário com 10 a 5.000 caracteres.';
+            errorBox.style.display = 'block';
+            return;
+        }
+        const confirmButton = document.getElementById('modalConfirm');
+        if (confirmButton) { confirmButton.disabled = true; confirmButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando'; }
+        try {
+            const { data, error } = await supabase.rpc('edit_question_comment', {
+                p_comment_id: comentario.id,
+                p_comment: comment,
+                p_password: password
+            });
+            if (error) throw error;
+            const saved = Array.isArray(data) ? data[0] : data;
+            if (!saved?.id) throw new Error('O Supabase não confirmou a alteração do comentário.');
+            Object.assign(comentario, saved);
+            CacheManager.set('questoes', App.state.questoes);
+            App.fecharModal();
+            this.renderLista();
+            const editedCard = [...document.querySelectorAll('.questao-card')].find(card => String(card.dataset.uid) === String(q._uid));
+            if (editedCard) {
+                const commentBox = editedCard.querySelector('[data-comentario]');
+                const toggle = editedCard.querySelector('[data-toggle-comentario]');
+                if (commentBox) commentBox.style.display = 'block';
+                if (toggle) { toggle.style.display = 'inline-flex'; toggle.textContent = 'Ocultar comentário'; }
+            }
+            App.toast('Comentário da equipe atualizado.', 'success');
+        } catch (error) {
+            if (errorBox) {
+                errorBox.textContent = /Senha de autorização inválida|42501/i.test(`${error.message} ${error.code || ''}`)
+                    ? 'Senha de autorização inválida.'
+                    : (error.message || 'Não foi possível atualizar o comentário.');
+                errorBox.style.display = 'block';
+            }
+            if (confirmButton) { confirmButton.disabled = false; confirmButton.textContent = 'Salvar'; }
+        }
+    },
+
+    abrirFormularioComentario(q) {
+        App.abrirModal('Cadastrar comentário', `
+            <p style="margin-bottom:14px;color:var(--text-secondary)">O comentário será exibido antes da explicação já cadastrada nesta questão.</p>
+            <label class="form-label" for="novoComentarioQuestao">Comentário</label>
+            <textarea id="novoComentarioQuestao" class="form-control" rows="5" maxlength="5000" placeholder="Escreva um comentário objetivo e explicativo (10 a 5.000 caracteres)." required></textarea>
+            <label class="form-label" for="senhaAutorizacaoComentario" style="margin-top:14px">Senha de autorização</label>
+            <input id="senhaAutorizacaoComentario" class="form-control" type="password" autocomplete="current-password" placeholder="Digite a senha autorizada" required>
+            <div id="comentarioQuestaoErro" role="alert" style="display:none;color:var(--danger);margin-top:10px"></div>
+        `, () => this.salvarComentario(q));
+    },
+
+    async salvarComentario(q) {
+        const textarea = document.getElementById('novoComentarioQuestao');
+        const passwordInput = document.getElementById('senhaAutorizacaoComentario');
+        const errorBox = document.getElementById('comentarioQuestaoErro');
+        const comment = textarea?.value.trim() || '';
+        const password = passwordInput?.value || '';
+        if (comment.length < 10 || comment.length > 5000) {
+            errorBox.textContent = 'Escreva um comentário com 10 a 5.000 caracteres.';
+            errorBox.style.display = 'block';
+            return;
+        }
+        const confirmButton = document.getElementById('modalConfirm');
+        if (confirmButton) { confirmButton.disabled = true; confirmButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando'; }
+        try {
+            const { data, error } = await supabase.rpc('submit_question_comment', {
+                p_question_id: q.id,
+                p_comment: comment,
+                p_password: password
+            });
+            if (error) throw error;
+            const saved = Array.isArray(data) ? data[0] : data;
+            if (!saved?.id) throw new Error('O Supabase não confirmou o comentário salvo.');
+            if (!q.comentariosUsuarios) q.comentariosUsuarios = [];
+            q.comentariosUsuarios.push(saved);
+            q.comentariosUsuarios.sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
+            CacheManager.set('questoes', App.state.questoes);
+            App.fecharModal();
+            this.renderLista();
+            const savedCard = [...document.querySelectorAll('.questao-card')].find(card => String(card.dataset.uid) === String(q._uid));
+            if (savedCard) {
+                const commentBox = savedCard.querySelector('[data-comentario]');
+                const toggle = savedCard.querySelector('[data-toggle-comentario]');
+                if (commentBox) commentBox.style.display = 'block';
+                if (toggle) { toggle.style.display = 'inline-flex'; toggle.textContent = 'Ocultar comentário'; }
+            }
+            App.toast('Comentário cadastrado e colocado antes da explicação original.', 'success');
+        } catch (error) {
+            if (errorBox) {
+                errorBox.textContent = /Senha de autorização inválida|42501/i.test(`${error.message} ${error.code || ''}`)
+                    ? 'Senha de autorização inválida.'
+                    : (error.message || 'Não foi possível salvar o comentário.');
+                errorBox.style.display = 'block';
+            }
+            if (confirmButton) { confirmButton.disabled = false; confirmButton.textContent = 'Salvar'; }
+        }
     },
 
     bindCards(container) {
@@ -4872,11 +5295,15 @@ const Questoes = {
             });
             card.querySelector('[data-expandir]')?.addEventListener('click', () => {
                 App.abrirComentario(`<i class="fas fa-comment-dots"></i> Questão ${q.id}`, `
+                    ${this.renderComentariosUsuarios(q)}
                     ${q.comentario ? `<p><strong>Comentário:</strong></p><p>${App.escapeHtml(q.comentario).replace(/\n/g,'<br>')}</p>` : ''}
                     ${q.fundamentacao ? `<p><strong>Fundamentação:</strong></p><p>${App.escapeHtml(q.fundamentacao).replace(/\n/g,'<br>')}</p>` : ''}
                     ${q.fonte ? `<p><strong>Fonte:</strong> ${App.escapeHtml(q.fonte)}</p>` : ''}
                 `);
+                this.bindCommentEditButtons(document.getElementById('comentarioBody'), q);
             });
+            card.querySelector('[data-cadastrar-comentario]')?.addEventListener('click', () => this.abrirFormularioComentario(q));
+            this.bindCommentEditButtons(card, q);
             let selecionada = null;
             let respondida = false;
             const habilitarBotaoResponder = () => { if (btnResponder && !respondida) btnResponder.style.display = 'inline-flex'; };
@@ -4983,7 +5410,7 @@ const Questoes = {
         if (!c) return;
         const favIds = storage.getFavoritos();
         const favs = App.state.questoes.filter(q => favIds.includes(String(q._uid)));
-        if (sub) sub.textContent = `${favs.length} questão${favs.length !== 1 ? 's' : ''}`;
+        if (sub) sub.textContent = `${favs.length} quest${favs.length !== 1 ? 'ões' : 'ão'}`;
         if (favs.length === 0) {
             c.innerHTML = `<div class="empty-state"><i class="fas fa-star"></i><h3>Nenhum favorito ainda</h3><p>Favorite questões do banco para acessá-las rapidamente aqui.</p><button class="btn btn-primary" onclick="App.navegarPara('banco')"><i class="fas fa-database"></i> Ir ao banco</button></div>`;
             return;
@@ -5033,7 +5460,7 @@ const Questoes = {
         const tabAtiva = document.querySelector('.revisao-tabs .tab-btn.active')?.dataset.tab || 'pendente';
         const ids = tabAtiva === 'pendente' ? storage.getRevisaoPendentes() : storage.getRevisaoRevisadas();
         const lista = App.state.questoes.filter(q => ids.includes(String(q._uid)));
-        if (sub) sub.textContent = `${lista.length} questão${lista.length !== 1 ? 's' : ''}`;
+        if (sub) sub.textContent = `${lista.length} quest${lista.length !== 1 ? 'ões' : 'ão'}`;
         if (lista.length === 0) {
             c.innerHTML = `<div class="empty-state"><i class="fas fa-clock-rotate-left"></i><h3>Nenhuma questão ${tabAtiva === 'pendente' ? 'pendente' : 'revisada'}</h3><p>Use o botão "Revisar depois" nas questões para agendá-las.</p></div>`;
             return;
@@ -5210,9 +5637,9 @@ const Simulado = {
                 <div class="feedback ${jaRespondida ? '' : 'feedback-oculto'}" data-feedback></div>
                 <button class="btn btn-outline comentario-toggle" data-toggle-comentario style="display:${jaRespondida ? 'inline-flex' : 'none'};">Mostrar comentário</button>
                 <div class="comentario-box" style="display:none;" data-comentario>
-                    ${q.comentario ? `<strong>💬 Comentário</strong><p>${App.escapeHtml(q.comentario).replace(/\n/g,'<br>')}</p>` : ''}
-                    ${q.fundamentacao ? `<div class="fundamentacao"><strong>📖 Fundamentação</strong><p>${App.escapeHtml(q.fundamentacao).replace(/\n/g,'<br>')}</p></div>` : ''}
-                    ${q.fonte ? `<div class="fundamentacao"><strong>🔗 Fonte</strong><p>${App.escapeHtml(q.fonte)}</p></div>` : ''}
+                    ${q.comentario ? `<strong>&#128172; Comentário</strong><p>${App.escapeHtml(q.comentario).replace(/\n/g,'<br>')}</p>` : ''}
+                    ${q.fundamentacao ? `<div class="fundamentacao"><strong>&#128214; Fundamentação</strong><p>${App.escapeHtml(q.fundamentacao).replace(/\n/g,'<br>')}</p></div>` : ''}
+                    ${q.fonte ? `<div class="fundamentacao"><strong>&#128279; Fonte</strong><p>${App.escapeHtml(q.fonte)}</p></div>` : ''}
                 </div>
             </div>`;
         const card = container.querySelector('.questao-card');
@@ -5431,7 +5858,8 @@ const Admin = {
     async saveQuestion() {
         const val=id=>document.getElementById(id)?.value?.trim()||'';
         const prompt=val('newPrompt'), discipline=val('newDiscipline');
-        if(!prompt||!discipline){App.toast('Preencha disciplina e enunciado.','error');return;}\n        const opts=['A','B','C','D','E']; if(opts.some(k=>!val('newOption'+k))){App.toast('Preencha todas as alternativas A a E.','error');return;}
+        if(!prompt||!discipline){App.toast('Preencha disciplina e enunciado.','error');return;}
+        const opts=['A','B','C','D','E']; if(opts.some(k=>!val('newOption'+k))){App.toast('Preencha todas as alternativas A a E.','error');return;}
         const payload={prompt,support_text:val('newSupport')||null,discipline,subject:val('newSubject')||null,subsubject:val('newSubsubject')||null,board:val('newBoard')||null,agency:val('newAgency')||null,position:val('newPosition')||null,education_level:val('newLevel')||null,exam_year:val('newYear')?Number(val('newYear')):null,exam_label:'UFPB — Assistente em Administração',difficulty:Number(val('newDifficulty')),question_type:'multipla_escolha',options:Object.fromEntries(['A','B','C','D','E'].map(k=>[k,val('newOption'+k)])),answer:val('newAnswer'),explanation:val('newExplanation')||null,status:'Ativa',is_active:true,created_by:Auth.user.id,tags:['autoral','ibfc','ufpb']};
         const {error}=await supabase.from('questions').insert(payload);
         if(error){App.toast('Falha ao cadastrar: '+error.message,'error');return;}
